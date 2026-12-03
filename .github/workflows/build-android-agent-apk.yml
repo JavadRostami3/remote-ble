@@ -21,7 +21,9 @@ jobs:
           export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -path '*/bin/sdkmanager' | sort -V | tail -1)
           test -n "$SDKMANAGER"
-          "$SDKMANAGER" 'platforms;android-37' 'platform-tools'
+          "$SDKMANAGER" 'platforms;android-36' 'platform-tools'
+      - name: Use supported compile SDK for this build
+        run: sed -i 's/^android-compile = "37"/android-compile = "36"/' gradle/libs.versions.toml
       - name: Build debug APK
         run: bash gradlew :android-agent:assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
