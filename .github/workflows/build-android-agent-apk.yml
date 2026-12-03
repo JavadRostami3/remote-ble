@@ -16,9 +16,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
       - name: Install Android SDK
-        run: sdkmanager 'platforms;android-37'
+        run: sdkmanager 'platforms;android-37' 'platform-tools'
       - name: Build debug APK
         run: bash gradlew :android-agent:assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
